@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Edit  categories</h4>
+                    <form class="forms-sample" method="post" action="{% url 'update_category' cat_id=data.id %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputName1">category name</label>
+                        <input type="text" class="form-control" id="exampleInputName1" placeholder="category_ame" name="category_name" value="{{data.category_name}}">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleTextarea2">Description</label>
+                        <textarea class="form-control" id="exampleTextarea2" rows="4" name="description" >{{data.description}}</textarea>
+                      </div>
+                      <div class="form-group">
+                        <label> upload category image</label>
+                          <img src="{{data.category_img.url}}" width="100px">
+                        <input type="file" class="form-control" name="image">
+                      </div>
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Update</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+</body>
+</html>
+{% endblock %}
